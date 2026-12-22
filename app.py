@@ -166,7 +166,11 @@ SEED_PRODUCTS: list[dict[str, Any]] = [
 
 def get_db_path() -> Path:
     configured = os.environ.get("DB_PATH")
-    return Path(configured) if configured else DEFAULT_DB_PATH
+    if configured:
+        return Path(configured)
+    if os.environ.get("VERCEL"):
+        return Path("/tmp/apexgear.db")
+    return DEFAULT_DB_PATH
 
 
 def utc_now_iso() -> str:
