@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexGear — Pro Esports Mice, Mousepads &amp; Keyboards</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="ApexGear Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <span class="brand-name">APEX<span class="accent">GEAR</span></span>
+          <span class="brand-sub">PRO PC PERIPHERALS • CB.PS.I5DAS23118</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Store sections">
+        <button class="nav-tab active" type="button" data-tab="store">Store</button>
+        <button class="nav-tab" type="button" data-tab="bundle">Setup Builder</button>
+        <button class="nav-tab" type="button" data-tab="orders">Orders</button>
+        <button class="nav-tab" type="button" data-tab="admin">Add Gear</button>
+      </nav>
+
+      <button id="cart-open-btn" class="cart-btn" type="button" aria-label="Open cart">
+        <span>Cart</span>
+        <span id="cart-badge" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- STOREFRONT VIEW -->
+    <section id="view-store" class="view">
+      <!-- Full-bleed Photo Hero -->
+      <div class="hero">
+        <img src="/static/images/hero_setup.jpg" alt="Pro esports dual-monitor gaming desk setup" class="hero-img" />
+        <div class="hero-scrim"></div>
+        <div class="container hero-content">
+          <span class="hero-kicker">PRECISION HARDWARE // 2026 COLLECTION</span>
+          <h1>HIGH-GRADE <span class="accent">MICE, PADS</span><br />&amp; KEYBOARDS.</h1>
+          <p>Flagship esports peripherals from Logitech G, Razer, Wooting, Artisan, Keychron, SteelSeries, and Pulsar. Real photography, live SQLite cart, and <strong>10% OFF full-setup bundles</strong>.</p>
+          <div class="hero-actions">
+            <button id="shop-now-btn" class="btn btn-primary" type="button">Shop Catalog</button>
+            <button id="hero-bundle-btn" class="btn btn-glass" type="button">Build Your Setup (Save 10%)</button>
+          </div>
+          <div class="brand-strip">
+            <span>LOGITECH G</span>
+            <span>RAZER</span>
+            <span>WOOTING</span>
+            <span>ARTISAN</span>
+            <span>KEYCHRON</span>
+            <span>STEELSERIES</span>
+            <span>PULSAR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="container trust-bar">
+        <div><strong>8,000 Hz Ready</strong><span>Verified esports sensors</span></div>
+        <div><strong>10% Combo Savings</strong><span>1 Mouse + 1 Pad + 1 Keyboard</span></div>
+        <div><strong>2-Year Warranty</strong><span>Authorized hardware demo</span></div>
+        <div><strong>Free Shipping</strong><span>Across India on orders ₹2,999+</span></div>
+      </div>
+
+      <!-- Filters + Grid -->
+      <section id="catalog-anchor" class="container section">
+        <div class="filter-bar">
+          <div class="cat-pills" role="group" aria-label="Category filter">
+            <button class="pill active" type="button" data-cat="All">All Gear</button>
+            {% for c in categories %}
+            <button class="pill" type="button" data-cat="{{ c }}">{{ c }}</button>
+            {% endfor %}
+          </div>
+          <div class="filter-controls">
+            <input id="search-input" type="search" placeholder="Search model or brand..." aria-label="Search products" />
+            <select id="brand-filter" aria-label="Filter by brand">
+              <option value="All">All Brands</option>
+            </select>
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price_asc">Price: Low → High</option>
+              <option value="price_desc">Price: High → Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="products-grid" class="products-grid" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <!-- SETUP BUNDLE BUILDER VIEW -->
+    <section id="view-bundle" class="view hidden container section">
+      <div class="view-head">
+        <span class="hero-kicker">COMBO CONFIGURATOR // AUTO 10% OFF</span>
+        <h2>Build Your Pro Setup</h2>
+        <p class="muted">Pick one <strong>Mouse</strong>, one <strong>Mousepad</strong>, and one <strong>Mechanical Keyboard</strong> to unlock an instant 10% bundle discount.</p>
+      </div>
+      <div class="bundle-grid">
+        <div class="bundle-col">
+          <h3>1. Choose Mouse</h3>
+          <div id="bundle-mice" class="bundle-list"></div>
+        </div>
+        <div class="bundle-col">
+          <h3>2. Choose Mousepad</h3>
+          <div id="bundle-pads" class="bundle-list"></div>
+        </div>
+        <div class="bundle-col">
+          <h3>3. Choose Keyboard</h3>
+          <div id="bundle-kbs" class="bundle-list"></div>
+        </div>
+      </div>
+      <div class="bundle-bar">
+        <div>
+          <span class="muted">Bundle Total (with 10% off)</span>
+          <div class="bundle-price-row">
+            <span id="bundle-old" class="price-old">₹0</span>
+            <strong id="bundle-total">₹0</strong>
+            <span id="bundle-save" class="save-badge">Save ₹0</span>
+          </div>
+        </div>
+        <button id="add-bundle-btn" class="btn btn-primary" type="button">Add Complete Setup to Cart</button>
+      </div>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section id="view-orders" class="view hidden container section">
+      <div class="view-head">
+        <span class="hero-kicker">SQLITE ORDER HISTORY</span>
+        <h2>Completed Orders</h2>
+        <p class="muted">Every checkout creates a persistent receipt with itemized discounts.</p>
+      </div>
+      <div id="orders-list" class="orders-list"></div>
+    </section>
+
+    <!-- ADMIN / ADD PRODUCT VIEW -->
+    <section id="view-admin" class="view hidden container section">
+      <div class="admin-panel">
+        <span class="hero-kicker">LIVE INVENTORY CRUD // POST /api/products</span>
+        <h2>Add New PC Accessory</h2>
+        <p class="muted">Publish a custom mouse, mousepad, or keyboard directly into the SQLite store catalog.</p>
+        <form id="admin-form" class="admin-form">
+          <div class="field">
+            <label for="p-name">Product Name *</label>
+            <input id="p-name" name="name" type="text" maxlength="80" placeholder="e.g., Viper Mini Signature" required />
+          </div>
+          <div class="field">
+            <label for="p-brand">Brand *</label>
+            <input id="p-brand" name="brand" type="text" maxlength="40" placeholder="e.g., Razer / Logitech G" required />
+          </div>
+          <div class="field">
+            <label for="p-cat">Category</label>
+            <select id="p-cat" name="category">
+              {% for c in categories %}
+              <option value="{{ c }}">{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-price">Price (INR ₹) *</label>
+            <input id="p-price" name="price_inr" type="number" min="200" max="200000" value="7999" required />
+          </div>
+          <div class="field">
+            <label for="p-badge">Badge</label>
+            <input id="p-badge" name="badge" type="text" maxlength="18" value="NEW DROP" />
+          </div>
+          <div class="field">
+            <label for="p-img">Photo Preset</label>
+            <select id="p-img" name="image_url">
+              <option value="/static/images/mouse_black.jpg">Honeycomb Gaming Mouse</option>
+              <option value="/static/images/mouse_razer.jpg">Razer Green Mouse</option>
+              <option value="/static/images/mouse_g102.jpg">Logitech G Red Mouse</option>
+              <option value="/static/images/pad_setup1.jpg">Black Cloth Pad + Mouse</option>
+              <option value="/static/images/pad_setup2.jpg">Topography Gaming Desk Mat</option>
+              <option value="/static/images/kb_mech2.jpg">Dark RGB Mech Keyboard</option>
+              <option value="/static/images/kb_minimal.jpg">Keychron Minimal Keyboard</option>
+              <option value="/static/images/kb_neon.jpg">Neon Backlit Keyboard</option>
+              <option value="/static/images/kb_backlit.jpg">White RGB Keycaps Close-Up</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-skey">Key Spec Label</label>
+            <input id="p-skey" name="spec_key" type="text" maxlength="24" value="Weight / Size" />
+          </div>
+          <div class="field">
+            <label for="p-sval">Key Spec Value</label>
+            <input id="p-sval" name="spec_val" type="text" maxlength="40" value="49g Magnesium" />
+          </div>
+          <div class="field field-full">
+            <label for="p-summary">Short Description</label>
+            <textarea id="p-summary" name="summary" rows="2" maxlength="280" placeholder="Sensor, switches, surface feel, or standout features..."></textarea>
+          </div>
+          <div class="field-full">
+            <button class="btn btn-primary" type="submit">Publish Product</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-overlay" class="overlay hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h2>YOUR CART</h2>
+      <button id="cart-close-btn" class="icon-close" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="drawer-items"></div>
+    <div class="drawer-footer">
+      <div id="combo-note" class="combo-note hidden">🎉 Full Setup Combo Active — 10% OFF!</div>
+      <div class="tot-row"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+      <div class="tot-row"><span>Bundle Discount</span><strong id="cart-discount" class="emerald">-₹0</strong></div>
+      <div class="tot-row tot-grand"><span>Total</span><strong id="cart-total">₹0</strong></div>
+      <input id="customer-name" class="checkout-input" type="text" placeholder="Your name for receipt" value="Bhajan Krishna L" />
+      <button id="checkout-btn" class="btn btn-primary btn-block" type="submit">Place Demo Order</button>
+    </div>
+  </aside>
+
+  <!-- Quick-View Spec Modal -->
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-card">
+      <button id="modal-close-btn" class="icon-close modal-x" type="button" aria-label="Close modal">✕</button>
+      <div class="modal-media">
+        <img id="m-img" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <span id="m-brand" class="meta-kicker">BRAND • CATEGORY</span>
+        <h2 id="m-title">Product</h2>
+        <div class="m-rating" id="m-rating">★ 4.9</div>
+        <p id="m-summary" class="muted"></p>
+        <div id="m-specs" class="specs-grid"></div>
+        <div class="modal-foot">
+          <strong id="m-price" class="modal-price">₹0</strong>
+          <button id="m-add-btn" class="btn btn-primary" type="button">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>APEXGEAR</strong> • Built by Bhajan Krishna L (CB.PS.I5DAS23118)</span>
+      <span class="muted">Full-stack Flask + SQLite demo store • Real photography via Unsplash</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
